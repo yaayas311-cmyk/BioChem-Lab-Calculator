@@ -18,25 +18,30 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+
+      - name: Check project files
+        run: |
+          Write-Host "Project files:"
+          Get-ChildItem -Force
+          Write-Host "Electron files:"
+          Get-ChildItem -Recurse -File electron -ErrorAction SilentlyContinue
 
       - name: Install dependencies
         run: npm install
 
-      - name: Install Electron and Electron Builder
-        run: npm install --save-dev electron electron-builder
-
       - name: Build Web Application
         run: npm run build
 
+      - name: Install Electron tools
+        run: npm install --save-dev electron electron-builder
+
       - name: Build Windows Installer
-        run: npx electron-builder --win nsis
+        run: npx electron-builder --win nsis --config.directories.output=release
 
       - name: Upload Windows Installer
         uses: actions/upload-artifact@v4
         with:
           name: BioChem-Lab-Calculator-Windows
-          path: |
-            dist/*.exe
-            release/*.exe
-            *.exe
-          if-no-files-found: warn
+          path: release/*.exe
+          if-no-files-found: error
