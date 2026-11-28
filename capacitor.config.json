@@ -1,0 +1,6 @@
+{
+  "appId": "com.biochemlab.calculator",
+  "appName": "BioChem Lab Calculator",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
