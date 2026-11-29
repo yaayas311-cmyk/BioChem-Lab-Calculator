@@ -1,38 +1,59 @@
-{
-  "name": "biochem-lab-calculator",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Manual biochemistry calculator for spectrophotometer readings with saved standards, factors, kits, leaflet photos and history.",
-  "main": "electron/main.cjs",
-  "scripts": {
-    "start": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "electron": "electron .",
-    "desktop:dev": "concurrently -k \"npm:start\" \"wait-on http://localhost:5173 && electron .\"",
-    "desktop:build": "npm run build && electron-builder --win --x64",
-    "cap:init": "cap init BioChem Lab Calculator com.biochemlab.calculator --web-dir dist",
-    "android:sync": "npm run build && cap sync android",
-    "android:build": "npm run android:sync && cd android && gradlew assembleDebug"
-  },
-  "dependencies": {
-    "@capacitor/core": "^6.2.0",
-    "@capacitor/android": "^6.2.0",
-    "lucide": "^0.468.0"
-  },
-  "devDependencies": {
-    "@capacitor/cli": "^6.2.0",
-    "concurrently": "^9.1.0",
-    "electron": "^33.2.1",
-    "electron-builder": "^25.1.8",
-    "vite": "^6.0.5",
-    "wait-on": "^8.0.1"
-  },
-  "build": {
-    "appId": "com.biochemlab.calculator",
-    "productName": "BioChem Lab Calculator",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"],
-    "win": { "target": ["nsis"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
-  }
+/* =========================================================
+   BioChem Lab Calculator
+   Electron Main Process
+   ========================================================= */
+
+const { app, BrowserWindow } = require("electron");
+const path = require("path");
+
+let mainWindow;
+
+function createWindow() {
+  mainWindow = new BrowserWindow({
+    width: 1400,
+    height: 900,
+    minWidth: 1000,
+    minHeight: 700,
+
+    title: "BioChem Lab Calculator",
+
+    backgroundColor: "#f4f7fb",
+
+    show: false,
+
+    webPreferences: {
+      nodeIntegration: false,
+      contextIsolation: true,
+      sandbox: true
+    }
+  });
+
+  mainWindow.once("ready-to-show", () => {
+    mainWindow.show();
+  });
+
+  // Load the production web application
+  mainWindow.loadFile(
+    path.join(__dirname, "..", "dist", "index.html")
+  );
+
+  mainWindow.on("closed", () => {
+    mainWindow = null;
+  });
 }
+
+app.whenReady().then(() => {
+  createWindow();
+
+  app.on("activate", () => {
+    if (BrowserWindow.getAllWindows().length === 0) {
+      createWindow();
+    }
+  });
+});
+
+app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") {
+    app.quit();
+  }
+});
