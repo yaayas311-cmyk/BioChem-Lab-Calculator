@@ -1,85 +1,1665 @@
-import './style.css';
 
-const seedTests = [
-  {id:'creatinine',name:'Creatinine',category:'Renal',unit:'mg/dL',method:'Standard (End Point)',calc:'standard',std:2,factor:0,decimals:2,kits:[{id:'crea-bs',name:'BioSystems - Creatinine',catalog:'',method:'Jaffé / verify leaflet',std:2,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'urea',name:'Urea',category:'Renal',unit:'mg/dL',method:'Standard (End Point)',calc:'standard',std:50,factor:0,decimals:2,kits:[{id:'urea-bs',name:'BioSystems - Urea',catalog:'',method:'Verify leaflet',std:50,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'glucose',name:'Glucose',category:'Diabetes',unit:'mg/dL',method:'Standard (End Point)',calc:'standard',std:100,factor:0,decimals:2,kits:[{id:'gluc-bs',name:'BioSystems - Glucose',catalog:'',method:'Verify leaflet',std:100,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'uric-acid',name:'Uric Acid',category:'Renal',unit:'mg/dL',method:'Standard',calc:'standard',std:6,factor:0,decimals:2,kits:[{id:'ua-bs',name:'BioSystems - Uric Acid',catalog:'',method:'Verify leaflet',std:6,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'cholesterol',name:'Total Cholesterol',category:'Lipids',unit:'mg/dL',method:'Standard',calc:'standard',std:200,factor:0,decimals:2,kits:[{id:'chol-bs',name:'BioSystems - Total Cholesterol',catalog:'',method:'Verify leaflet',std:200,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'triglycerides',name:'Triglycerides',category:'Lipids',unit:'mg/dL',method:'Standard',calc:'standard',std:200,factor:0,decimals:2,kits:[{id:'tg-bs',name:'BioSystems - Triglycerides',catalog:'',method:'Verify leaflet',std:200,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'alt',name:'ALT (GPT)',category:'Liver',unit:'U/L',method:'Kinetic / Factor',calc:'factor',std:0,factor:0,decimals:0,kits:[{id:'alt-bs',name:'BioSystems - ALT',catalog:'',method:'Kinetic (verify leaflet)',std:0,factor:0,unit:'U/L',leaflet:null}]},
-  {id:'ast',name:'AST (GOT)',category:'Liver',unit:'U/L',method:'Kinetic / Factor',calc:'factor',std:0,factor:0,decimals:0,kits:[{id:'ast-bs',name:'BioSystems - AST',catalog:'',method:'Kinetic (verify leaflet)',std:0,factor:0,unit:'U/L',leaflet:null}]},
-  {id:'alp',name:'ALP',category:'Liver',unit:'U/L',method:'Kinetic / Factor',calc:'factor',std:0,factor:0,decimals:0,kits:[{id:'alp-bs',name:'BioSystems - ALP',catalog:'',method:'Kinetic (verify leaflet)',std:0,factor:0,unit:'U/L',leaflet:null}]},
-  {id:'albumin',name:'Albumin',category:'Proteins',unit:'g/dL',method:'Standard',calc:'standard',std:4,factor:0,decimals:2,kits:[{id:'alb-bs',name:'BioSystems - Albumin',catalog:'',method:'Verify leaflet',std:4,factor:0,unit:'g/dL',leaflet:null}]},
-  {id:'total-protein',name:'Total Protein',category:'Proteins',unit:'g/dL',method:'Standard',calc:'standard',std:6,factor:0,decimals:2,kits:[{id:'tp-bs',name:'BioSystems - Total Protein',catalog:'',method:'Verify leaflet',std:6,factor:0,unit:'g/dL',leaflet:null}]},
-  {id:'bilirubin-total',name:'Total Bilirubin',category:'Liver',unit:'mg/dL',method:'Standard',calc:'standard',std:1,factor:0,decimals:2,kits:[{id:'bt-bs',name:'BioSystems - Total Bilirubin',catalog:'',method:'Verify leaflet',std:1,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'bilirubin-direct',name:'Direct Bilirubin',category:'Liver',unit:'mg/dL',method:'Standard',calc:'standard',std:1,factor:0,decimals:2,kits:[{id:'bd-bs',name:'BioSystems - Direct Bilirubin',catalog:'',method:'Verify leaflet',std:1,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'calcium',name:'Calcium',category:'Electrolytes',unit:'mg/dL',method:'Standard',calc:'standard',std:10,factor:0,decimals:2,kits:[{id:'ca-bs',name:'BioSystems - Calcium',catalog:'',method:'Verify leaflet',std:10,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'phosphorus',name:'Phosphorus',category:'Electrolytes',unit:'mg/dL',method:'Standard',calc:'standard',std:5,factor:0,decimals:2,kits:[{id:'phos-bs',name:'BioSystems - Phosphorus',catalog:'',method:'Verify leaflet',std:5,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'magnesium',name:'Magnesium',category:'Electrolytes',unit:'mg/dL',method:'Standard',calc:'standard',std:2,factor:0,decimals:2,kits:[{id:'mg-bs',name:'BioSystems - Magnesium',catalog:'',method:'Verify leaflet',std:2,factor:0,unit:'mg/dL',leaflet:null}]},
-  {id:'iron',name:'Iron',category:'Other',unit:'µg/dL',method:'Standard',calc:'standard',std:100,factor:0,decimals:2,kits:[{id:'iron-bs',name:'BioSystems - Iron',catalog:'',method:'Verify leaflet',std:100,factor:0,unit:'µg/dL',leaflet:null}]},
-  {id:'ldh',name:'LDH',category:'Enzymes',unit:'U/L',method:'Kinetic / Factor',calc:'factor',std:0,factor:0,decimals:0,kits:[{id:'ldh-bs',name:'BioSystems - LDH',catalog:'',method:'Kinetic (verify leaflet)',std:0,factor:0,unit:'U/L',leaflet:null}]},
-  {id:'ck',name:'Creatine Kinase (CK)',category:'Enzymes',unit:'U/L',method:'Kinetic / Factor',calc:'factor',std:0,factor:0,decimals:0,kits:[{id:'ck-bs',name:'BioSystems - CK',catalog:'',method:'Kinetic (verify leaflet)',std:0,factor:0,unit:'U/L',leaflet:null}]},
-  {id:'amylase',name:'Amylase',category:'Enzymes',unit:'U/L',method:'Kinetic / Factor',calc:'factor',std:0,factor:0,decimals:0,kits:[{id:'amy-bs',name:'BioSystems - Amylase',catalog:'',method:'Kinetic (verify leaflet)',std:0,factor:0,unit:'U/L',leaflet:null}]},
-  {id:'lipase',name:'Lipase',category:'Enzymes',unit:'U/L',method:'Kinetic / Factor',calc:'factor',std:0,factor:0,decimals:0,kits:[{id:'lip-bs',name:'BioSystems - Lipase',catalog:'',method:'Kinetic (verify leaflet)',std:0,factor:0,unit:'U/L',leaflet:null}]}
-];
+// ==========================================================
+// BioChem Lab Calculator
+// Professional Main Application Controller
+// ==========================================================
 
-const STORE_KEY='biochem-lab-data-v1';
-let state=loadState();
-let activeTestId=state.tests[0]?.id;
-let activeKitId=state.tests[0]?.kits[0]?.id;
-let currentResult=null;
-let sampleAbs='', standardAbs='', blankAbs='0', rateAbs='';
-let activeView='calc';
+import {
+  tests,
+  categories,
+  getTestById,
+  getTestsByCategory,
+  searchTests
+} from "./data.js";
 
-function loadState(){try{const d=JSON.parse(localStorage.getItem(STORE_KEY)); if(d?.tests?.length)return d;}catch{} return {tests:structuredClone(seedTests),history:[]};}
-function saveState(){localStorage.setItem(STORE_KEY,JSON.stringify(state));}
-function activeTest(){return state.tests.find(t=>t.id===activeTestId)||state.tests[0];}
-function activeKit(){const t=activeTest();return t?.kits?.find(k=>k.id===activeKitId)||t?.kits?.[0];}
-function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function render(){const t=activeTest(); if(!t)return; const kit=activeKit();
- document.querySelector('#app').innerHTML=`<div class="app-shell">
- <aside class="sidebar"><div class="brand"><div class="logo">🧪</div><div><strong>BioChem Lab</strong><span>Calculator</span><small>Manual Spectrophotometry</small></div></div>
- <nav><button class="nav active" data-view="calc">▦ حساب نتيجة تحليل</button><button class="nav" data-view="standards">▤ Standards & Factors</button><button class="nav" data-view="tests">⚗ إدارة التحاليل</button><button class="nav" data-view="history">▣ سجل النتائج</button><button class="nav" data-view="backup">☁ النسخ الاحتياطي</button></nav>
- <div class="side-note">Offline • Local storage<br/>Windows + Android</div></aside>
- <main><header class="topbar"><div><h1>BioChem Lab Calculator</h1><p>Biochemistry results from Spectrophotometer readings</p></div><span class="version">v1.0</span></header>
- ${activeView==='calc'?renderCalc(t,kit):activeView==='standards'?renderStandards():activeView==='tests'?renderTests():activeView==='history'?renderHistory():renderBackup()}
- <footer>⚠️ Prototype: verify every reagent method, factor, standard and unit against the exact kit leaflet and QC before clinical use.</footer></main></div>`;
- bind();
+import {
+  getCompleteResult,
+  calculateDilutedResult,
+  formatResult
+} from "./calculator.js";
+
+// ==========================================================
+// DOM HELPERS
+// ==========================================================
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+const getElement = (id) => document.getElementById(id);
+
+function setText(id, value) {
+  const element = getElement(id);
+  if (element) element.textContent = value ?? "";
 }
-function renderCalc(t,k){return `<section class="content"><div class="heading"><h2>حساب نتيجة التحليل <span>Calculate Test Result</span></h2><p>اختر التحليل، أدخل قراءات الجهاز، ثم احسب.</p></div><div class="calc-grid"><section class="panel test-panel"><h3>اختيار التحليل</h3><input id="testSearch" placeholder="ابحث عن تحليل..."/><div class="test-list">${state.tests.map(x=>`<button class="test-option ${x.id===t.id?'selected':''}" data-test="${x.id}"><span>${safe(x.name)}</span><small>${safe(x.category)}</small></button>`).join('')}</div><div class="kit-select"><label>Kit / Reagent</label><select id="kitSelect">${t.kits.map(kit=>`<option value="${kit.id}" ${kit.id===k.id?'selected':''}>${safe(kit.name)}</option>`).join('')}</select></div></section>
- <section class="panel calculation"><h3>${safe(t.name)} <span class="tag">${safe(k.name)}</span></h3><div class="method">Method: ${safe(k.method||t.method)} · Calculation: ${k.calc||t.calc}</div>
- <div class="inputs"><label>Sample Absorbance<input id="sampleAbs" type="number" step="any" value="${sampleAbs}" placeholder="Enter reading"/></label>${(k.calc||t.calc)==='standard'?`<label>Standard Absorbance<input id="standardAbs" type="number" step="any" value="${standardAbs}" placeholder="Enter standard reading"/></label>`:`<label>ΔAbs/min (Rate)<input id="rateAbs" type="number" step="any" value="${rateAbs}" placeholder="Enter rate"/></label>`}<label>Blank Absorbance<input id="blankAbs" type="number" step="any" value="${blankAbs}" placeholder="0"/></label></div>
- <div class="stored"><div><span>Saved Standard</span><strong>${k.std||'—'} ${safe(k.unit||t.unit)}</strong></div><div><span>Saved Factor</span><strong>${k.factor||'—'}</strong></div><div><span>Unit</span><strong>${safe(k.unit||t.unit)}</strong></div><div><span>Decimals</span><strong>${t.decimals??2}</strong></div></div>
- <div class="result-box"><small>Calculated result</small><div id="resultValue">${currentResult===null?'—':currentResult.toFixed(t.decimals??2)} <span>${safe(k.unit||t.unit)}</span></div><p id="formulaText">${currentResult===null?'Result will appear here after calculation.':''}</p></div><div class="actions"><button class="primary" id="calculate">Calculate</button><button class="secondary" id="clear">Clear</button><button class="secondary" id="saveResult" ${currentResult===null?'disabled':''}>Save Result</button></div>
- <div class="leaflet"><h4>📷 Kit Leaflet</h4><p>${k.leaflet?'Leaflet photo attached':'No leaflet photo saved for this Kit yet.'}</p>${k.leaflet?`<img class="leaflet-thumb" src="${k.leaflet}" alt="Leaflet"/>`:''}<label class="upload">Capture / Upload Leaflet<input id="leafletUpload" type="file" accept="image/*" capture="environment"/></label><button class="secondary" id="leafletRemove" ${k.leaflet?'':'disabled'}>Remove leaflet</button></div></section></div></section>`;}
-function renderStandards(){return `<section class="content"><div class="heading"><h2>Standards & Factors Manager</h2><p>حدد التحليل وKit، ثم عدّل Standard أو Factor واحفظ.</p></div><div class="panel"><div class="edit-grid"><label>Analysis<select id="standardTest">${state.tests.map(t=>`<option value="${t.id}">${safe(t.name)}</option>`).join('')}</select></label><label>Kit<select id="standardKit"></select></label><label>Kit name<input id="kitName"/></label><label>Catalog number<input id="catalog"/></label><label>Calculation type<select id="calcType"><option value="standard">Standard-based</option><option value="factor">Factor-based</option></select></label><label>Method<input id="kitMethod"/></label><label>Standard concentration<input id="kitStd" type="number" step="any"/></label><label>Factor<input id="kitFactor" type="number" step="any"/></label><label>Unit<input id="kitUnit"/></label><label>Decimal places<input id="testDecimals" type="number" min="0" max="6"/></label></div><div class="actions"><button class="primary" id="saveKit">Save settings</button><button class="secondary" id="addKit">Add Kit</button><button class="secondary" id="copyKit">Duplicate Kit</button><button class="danger" id="deleteKit">Delete Kit</button></div><div class="warning">Settings are saved locally. Confirm all numbers from the exact manufacturer leaflet before clinical use.</div></div></section>`;}
-function renderTests(){return `<section class="content"><div class="heading"><h2>Test Management</h2><p>إضافة تحليل جديد وتحديد طريقة الحساب والوحدة.</p></div><div class="panel"><div class="edit-grid"><label>Test name<input id="newTestName" placeholder="e.g. GGT"/></label><label>Category<input id="newTestCategory" placeholder="Liver / Renal / Lipids..."/></label><label>Unit<input id="newTestUnit" placeholder="U/L, mg/dL..."/></label><label>Calculation<select id="newTestCalc"><option value="standard">Standard</option><option value="factor">Factor / Kinetic</option></select></label><label>Standard concentration<input id="newTestStd" type="number" step="any" placeholder="Only if applicable"/></label><label>Factor<input id="newTestFactor" type="number" step="any" placeholder="Only if applicable"/></label><label>Decimals<input id="newTestDecimals" type="number" min="0" max="6" value="2"/></label></div><button class="primary" id="addTest">Add test</button></div><div class="panel"><h3>Saved tests (${state.tests.length})</h3><div class="test-table">${state.tests.map(t=>`<div class="table-row"><strong>${safe(t.name)}</strong><span>${safe(t.category)}</span><span>${safe(t.unit)}</span><span>${t.kits.length} Kit(s)</span><button class="danger small" data-delete-test="${t.id}">Delete</button></div>`).join('')}</div></div></section>`;}
-function renderHistory(){return `<section class="content"><div class="heading"><h2>Results History</h2><p>النتائج المحفوظة على هذا الجهاز.</p></div><div class="panel"><div class="actions"><button class="danger" id="clearHistory">Clear history</button></div>${state.history.length?state.history.slice().reverse().map(h=>`<div class="history-row"><strong>${safe(h.test)}</strong><span>${safe(h.kit)}</span><b>${h.result} ${safe(h.unit)}</b><small>${safe(h.date)}</small></div>`).join(''):'<p class="empty">No saved results yet.</p>'}</div></section>`;}
-function renderBackup(){return `<section class="content"><div class="heading"><h2>Backup & Restore</h2><p>نقل البيانات بين الكمبيوتر والهاتف أو الاحتفاظ بنسخة احتياطية.</p></div><div class="panel backup-panel"><button class="primary" id="exportBackup">Export Backup JSON</button><label class="upload">Import Backup<input type="file" id="importBackup" accept="application/json,.json"/></label><p>النسخة الاحتياطية تشمل التحاليل، Kits، Standards، Factors، صور النشرات، وسجل النتائج.</p></div></section>`;}
-function bind(){document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{activeView=b.dataset.view;render();});
- document.querySelectorAll('[data-test]').forEach(b=>b.onclick=()=>{activeTestId=b.dataset.test;activeKitId=activeTest().kits[0]?.id;currentResult=null;sampleAbs='';standardAbs='';rateAbs='';render();});
- const search=document.getElementById('testSearch');if(search)search.oninput=()=>document.querySelectorAll('[data-test]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(search.value.toLowerCase())?'':'none');
- const ks=document.getElementById('kitSelect');if(ks)ks.onchange=()=>{activeKitId=ks.value;currentResult=null;render();};
- ['sampleAbs','standardAbs','blankAbs','rateAbs'].forEach(id=>{const e=document.getElementById(id);if(e)e.oninput=()=>{if(id==='sampleAbs')sampleAbs=e.value;if(id==='standardAbs')standardAbs=e.value;if(id==='blankAbs')blankAbs=e.value;if(id==='rateAbs')rateAbs=e.value;};});
- const calc=document.getElementById('calculate');if(calc)calc.onclick=calculate;
- const clear=document.getElementById('clear');if(clear)clear.onclick=()=>{sampleAbs='';standardAbs='';rateAbs='';blankAbs='0';currentResult=null;render();};
- const saveR=document.getElementById('saveResult');if(saveR)saveR.onclick=()=>{if(currentResult===null)return;state.history.push({test:activeTest().name,kit:activeKit().name,result:currentResult.toFixed(activeTest().decimals??2),unit:activeKit().unit||activeTest().unit,date:new Date().toLocaleString()});saveState();render();};
- const upload=document.getElementById('leafletUpload');if(upload)upload.onchange=async()=>{const file=upload.files[0];if(!file)return;const data=await fileToDataUrl(file);activeKit().leaflet=data;saveState();render();};
- const remove=document.getElementById('leafletRemove');if(remove)remove.onclick=()=>{activeKit().leaflet=null;saveState();render();};
- if(activeView==='standards')bindStandards(); if(activeView==='tests')bindTests(); if(activeView==='history'){const ch=document.getElementById('clearHistory');if(ch)ch.onclick=()=>{if(confirm('Delete all saved history?')){state.history=[];saveState();render();}};} if(activeView==='backup')bindBackup();
+
+function setValue(id, value) {
+  const element = getElement(id);
+  if (element) element.value = value ?? "";
 }
-function calculate(){const t=activeTest(),k=activeKit();const s=parseFloat(sampleAbs),b=parseFloat(blankAbs||0);if(!Number.isFinite(s)){alert('Enter Sample Absorbance first.');return;}let result,formula;
- if((k.calc||t.calc)==='standard'){const st=parseFloat(standardAbs);if(!Number.isFinite(st)){alert('Enter Standard Absorbance.');return;}const std=Number(k.std);if(!std){alert('Standard concentration is not set. Edit Standards & Factors.');return;}const denom=st-b;if(denom===0){alert('Standard absorbance minus blank is zero.');return;}result=((s-b)/denom)*std;formula=`(${s} − ${b}) ÷ (${st} − ${b}) × ${std} = ${result.toFixed(t.decimals??2)}`;}
- else {const rate=parseFloat(rateAbs);const factor=Number(k.factor);if(!Number.isFinite(rate)){alert('Enter ΔAbs/min (rate).');return;}if(!factor){alert('Factor is not set. Edit Standards & Factors.');return;}result=rate*factor;formula=`${rate} × ${factor} = ${result.toFixed(t.decimals??2)}`;}
- currentResult=result;document.getElementById('resultValue').innerHTML=`${result.toFixed(t.decimals??2)} <span>${safe(k.unit||t.unit)}</span>`;document.getElementById('formulaText').textContent=formula;document.getElementById('saveResult').disabled=false;}
-function bindStandards(){const testSel=document.getElementById('standardTest'),kitSel=document.getElementById('standardKit');function populate(){const t=state.tests.find(x=>x.id===testSel.value);kitSel.innerHTML=t.kits.map(k=>`<option value="${k.id}">${safe(k.name)}</option>`).join('');fill();}function fill(){const t=state.tests.find(x=>x.id===testSel.value),k=t.kits.find(x=>x.id===kitSel.value)||t.kits[0];if(!k)return;document.getElementById('kitName').value=k.name;document.getElementById('catalog').value=k.catalog||'';document.getElementById('calcType').value=k.calc||t.calc;document.getElementById('kitMethod').value=k.method||t.method;document.getElementById('kitStd').value=k.std??'';document.getElementById('kitFactor').value=k.factor??'';document.getElementById('kitUnit').value=k.unit||t.unit;document.getElementById('testDecimals').value=t.decimals??2;}testSel.onchange=populate;kitSel.onchange=fill;populate();
- document.getElementById('saveKit').onclick=()=>{const t=state.tests.find(x=>x.id===testSel.value),k=t.kits.find(x=>x.id===kitSel.value);k.name=document.getElementById('kitName').value;k.catalog=document.getElementById('catalog').value;k.calc=document.getElementById('calcType').value;k.method=document.getElementById('kitMethod').value;k.std=Number(document.getElementById('kitStd').value)||0;k.factor=Number(document.getElementById('kitFactor').value)||0;k.unit=document.getElementById('kitUnit').value;t.calc=k.calc;t.method=k.method;t.unit=k.unit;t.decimals=Number(document.getElementById('testDecimals').value)||2;saveState();alert('Settings saved locally.');render();};
- document.getElementById('addKit').onclick=()=>{const t=state.tests.find(x=>x.id===testSel.value);const k={id:crypto.randomUUID(),name:`${t.name} - New Kit`,catalog:'',method:'Verify leaflet',calc:t.calc,std:t.std||0,factor:t.factor||0,unit:t.unit,leaflet:null};t.kits.push(k);saveState();populate();kitSel.value=k.id;fill();};
- document.getElementById('copyKit').onclick=()=>{const t=state.tests.find(x=>x.id===testSel.value),k=t.kits.find(x=>x.id===kitSel.value);const copy={...structuredClone(k),id:crypto.randomUUID(),name:k.name+' (Copy)',leaflet:null};t.kits.push(copy);saveState();populate();kitSel.value=copy.id;fill();};
- document.getElementById('deleteKit').onclick=()=>{const t=state.tests.find(x=>x.id===testSel.value);if(t.kits.length<2){alert('A test must keep at least one Kit.');return;}if(confirm('Delete selected Kit?')){t.kits=t.kits.filter(x=>x.id!==kitSel.value);saveState();populate();}};}
-function bindTests(){document.getElementById('addTest').onclick=()=>{const name=document.getElementById('newTestName').value.trim();if(!name){alert('Enter test name.');return;}const id='test-'+crypto.randomUUID();const calc=document.getElementById('newTestCalc').value,unit=document.getElementById('newTestUnit').value.trim()||'—',std=Number(document.getElementById('newTestStd').value)||0,factor=Number(document.getElementById('newTestFactor').value)||0,decimals=Number(document.getElementById('newTestDecimals').value)||2,category=document.getElementById('newTestCategory').value.trim()||'Other';const test={id,name,category,unit,method:calc==='standard'?'Standard':'Kinetic / Factor',calc,std,factor,decimals,kits:[{id:crypto.randomUUID(),name:name+' - Custom Kit',catalog:'',method:'Verify leaflet',calc,std,factor,unit,leaflet:null}]};state.tests.push(test);saveState();activeTestId=id;activeKitId=test.kits[0].id;alert('Test added. Configure its Kit values from Standards & Factors.');render();};document.querySelectorAll('[data-delete-test]').forEach(b=>b.onclick=()=>{if(state.tests.length<2){alert('At least one test must remain.');return;}if(confirm('Delete this test and its Kits?')){state.tests=state.tests.filter(t=>t.id!==b.dataset.deleteTest);if(activeTestId===b.dataset.deleteTest)activeTestId=state.tests[0].id;saveState();render();}});}
-function bindBackup(){document.getElementById('exportBackup').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});downloadBlob(blob,'biochem-lab-backup-'+new Date().toISOString().slice(0,10)+'.json');};document.getElementById('importBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.tests)||!Array.isArray(data.history))throw new Error('Invalid backup');if(confirm('Replace current app data with this backup?')){state=data;saveState();activeTestId=state.tests[0].id;activeKitId=state.tests[0].kits[0].id;render();}}catch(err){alert('Backup file is not valid.');}};}
-function fileToDataUrl(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
-function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-render();
+
+function setHTML(id, html) {
+  const element = getElement(id);
+  if (element) element.innerHTML = html;
+}
+
+function showElement(element) {
+  if (element) element.style.display = "";
+}
+
+function hideElement(element) {
+  if (element) element.style.display = "none";
+}
+
+function safeNumber(value, fallback = 0) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : fallback;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+// ==========================================================
+// STORAGE
+// ==========================================================
+
+const STORAGE_KEYS = {
+  standards: "biochem_lab_standards",
+  history: "biochem_lab_history",
+  settings: "biochem_lab_settings",
+  kitNotes: "biochem_lab_kit_notes"
+};
+
+function loadStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    console.warn("Storage error:", error);
+    return fallback;
+  }
+}
+
+function saveStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.error("Storage error:", error);
+    showNotification("Unable to save data.", "error");
+    return false;
+  }
+}
+
+// ==========================================================
+// APP STATE
+// ==========================================================
+
+let selectedTest = null;
+let selectedCategory = "all";
+let calculationMethod = "standard";
+let lastCalculation = null;
+
+let savedStandards = loadStorage(
+  STORAGE_KEYS.standards,
+  {}
+);
+
+let calculationHistory = loadStorage(
+  STORAGE_KEYS.history,
+  []
+);
+
+let appSettings = loadStorage(
+  STORAGE_KEYS.settings,
+  {
+    decimals: 2,
+    useBlankCorrection: false
+  }
+);
+
+// ==========================================================
+// NAVIGATION
+// ==========================================================
+
+const PAGE_CONFIG = {
+  dashboard: {
+    title: "Dashboard",
+    subtitle: "Laboratory calculation workspace"
+  },
+  calculator: {
+    title: "Calculator",
+    subtitle: "Calculate biochemical laboratory results"
+  },
+  tests: {
+    title: "Test Database",
+    subtitle: "Browse laboratory tests"
+  },
+  standards: {
+    title: "Standards & Factors",
+    subtitle: "Manage calculation settings"
+  },
+  history: {
+    title: "Calculation History",
+    subtitle: "Previous calculations"
+  },
+  dilution: {
+    title: "Dilution Calculator",
+    subtitle: "Calculate dilution corrected results"
+  },
+  units: {
+    title: "Unit Converter",
+    subtitle: "Convert laboratory units"
+  },
+  "kit-info": {
+    title: "Kit Information",
+    subtitle: "Manage kit notes and information"
+  },
+  settings: {
+    title: "Settings",
+    subtitle: "Application preferences"
+  }
+};
+
+function navigateToPage(pageName) {
+  if (!PAGE_CONFIG[pageName]) {
+    pageName = "dashboard";
+  }
+
+  // Hide all page sections
+  $$(".page-section").forEach((section) => {
+    section.classList.remove("active");
+    section.style.display = "none";
+  });
+
+  // Support several HTML naming patterns
+  const page =
+    getElement(`${pageName}Page`) ||
+    getElement(`${pageName}-page`) ||
+    getElement(pageName);
+
+  if (page) {
+    page.classList.add("active");
+    page.style.display = "";
+  }
+
+  // Navigation active state
+  $$("[data-page]").forEach((button) => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === pageName
+    );
+  });
+
+  setText("pageTitle", PAGE_CONFIG[pageName].title);
+  setText("pageSubtitle", PAGE_CONFIG[pageName].subtitle);
+
+  // Also support alternative title IDs
+  setText("currentPageTitle", PAGE_CONFIG[pageName].title);
+  setText("currentPageSubtitle", PAGE_CONFIG[pageName].subtitle);
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+function setupNavigation() {
+  $$("[data-page]").forEach((button) => {
+    button.addEventListener("click", () => {
+      navigateToPage(button.dataset.page);
+    });
+  });
+
+  // Dashboard buttons
+  $$("[data-navigate]").forEach((button) => {
+    button.addEventListener("click", () => {
+      navigateToPage(button.dataset.navigate);
+    });
+  }
+}
+
+// ==========================================================
+// CATEGORIES
+// ==========================================================
+
+function renderCategories() {
+  const container =
+    getElement("categoryList") ||
+    getElement("categories");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const allButton = createCategoryButton(
+    "all",
+    "All Tests",
+    tests.length
+  );
+
+  container.appendChild(allButton);
+
+  categories.forEach((category) => {
+    const id =
+      typeof category === "string"
+        ? category
+        : category.id;
+
+    const name =
+      typeof category === "string"
+        ? category
+        : category.name;
+
+    const count = tests.filter((test) => {
+      return test.category === id;
+    }).length;
+
+    container.appendChild(
+      createCategoryButton(id, name, count)
+    );
+  });
+}
+
+function createCategoryButton(id, name, count) {
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "category-button";
+  button.dataset.category = id;
+
+  button.innerHTML = `
+    <span>${escapeHTML(name)}</span>
+    <span class="category-count">${count}</span>
+  `;
+
+  if (id === selectedCategory) {
+    button.classList.add("active");
+  }
+
+  button.addEventListener("click", () => {
+    selectedCategory = id;
+
+    $$(".category-button").forEach((item) => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    performTestSearch(
+      getElement("testSearch")?.value || ""
+    );
+  });
+
+  return button;
+}
+
+// ==========================================================
+// TEST SEARCH
+// ==========================================================
+
+function renderTestSearchResults(results) {
+  const container =
+    getElement("testSearchResults") ||
+    getElement("testList");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  if (!results.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p>No tests found.</p>
+      </div>
+    `;
+    return;
+  }
+
+  results.forEach((test) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "test-list-item";
+    button.dataset.testId = test.id;
+
+    if (selectedTest?.id === test.id) {
+      button.classList.add("selected");
+    }
+
+    button.innerHTML = `
+      <div class="test-item-content">
+        <strong>${escapeHTML(test.name)}</strong>
+        <small>${escapeHTML(test.category || "")}</small>
+      </div>
+
+      <span class="test-item-unit">
+        ${escapeHTML(test.unit || "")}
+      </span>
+    `;
+
+    button.addEventListener("click", () => {
+      selectTest(test.id);
+    });
+
+    container.appendChild(button);
+  });
+}
+
+function performTestSearch(query = "") {
+  let results = [];
+
+  if (query.trim()) {
+    results = searchTests(query.trim());
+  } else if (selectedCategory !== "all") {
+    results = getTestsByCategory(selectedCategory);
+  } else {
+    results = tests;
+  }
+
+  renderTestSearchResults(results);
+}
+
+// ==========================================================
+// TEST SELECTION
+// ==========================================================
+
+function selectTest(testId) {
+  const test = getTestById(testId);
+
+  if (!test) {
+    showNotification("Test not found.", "error");
+    return;
+  }
+
+  selectedTest = test;
+
+  renderSelectedTest(test);
+  resetCalculationResult();
+
+  const settings = getTestCalculationSettings(test);
+
+  calculationMethod =
+    settings.method || test.calculation || "standard";
+
+  loadTestSettings(test);
+  updateCalculationMethodUI();
+  highlightSelectedTest(testId);
+
+  // Update unit converter selection if available
+  setValue("conversionTest", test.id);
+
+  showNotification(
+    `${test.name} selected`,
+    "success"
+  );
+}
+
+function highlightSelectedTest(testId) {
+  $$(".test-list-item").forEach((item) => {
+    item.classList.toggle(
+      "selected",
+      item.dataset.testId === testId
+    );
+  });
+}
+
+function renderSelectedTest(test) {
+  setText("selectedTestName", test.name);
+  setText("selectedTestCategory", test.category || "");
+  setText("selectedTestUnit", test.unit || "");
+  setText(
+    "selectedTestReference",
+    test.referenceRange || test.reference || "N/A"
+  );
+  setText("selectedTestMethod", test.method || "N/A");
+
+  const panel = getElement("calculationPanel");
+
+  if (panel) {
+    panel.classList.remove("empty");
+    panel.classList.add("active");
+  }
+}
+
+// ==========================================================
+// TEST SETTINGS
+// ==========================================================
+
+function getSavedStandard(testId) {
+  return savedStandards[testId] || {};
+}
+
+function saveTestStandard(testId, data) {
+  savedStandards[testId] = {
+    ...getSavedStandard(testId),
+    ...data,
+    updatedAt: new Date().toISOString()
+  };
+
+  saveStorage(
+    STORAGE_KEYS.standards,
+    savedStandards
+  );
+}
+
+function getTestCalculationSettings(test) {
+  const saved = getSavedStandard(test.id);
+
+  return {
+    standard:
+      saved.standard ??
+      test.standard ??
+      "",
+
+    standardAbsorbance:
+      saved.standardAbsorbance ?? "",
+
+    factor:
+      saved.factor ??
+      test.factor ??
+      "",
+
+    method:
+      saved.method ??
+      test.calculation ??
+      "standard"
+  };
+}
+
+function loadTestSettings(test) {
+  const settings = getTestCalculationSettings(test);
+
+  setValue(
+    "standardConcentration",
+    settings.standard
+  );
+
+  setValue(
+    "standardAbsorbance",
+    settings.standardAbsorbance
+  );
+
+  setValue(
+    "factorValue",
+    settings.factor
+  );
+
+  setValue(
+    "calculationMethod",
+    settings.method
+  );
+
+  setValue("blankValue", "");
+  setValue("sampleAbsorbance", "");
+  setValue("absorbance1", "");
+  setValue("absorbance2", "");
+  setValue("timeMinutes", "");
+
+  const blankCorrection =
+    getElement("useBlankCorrection");
+
+  if (blankCorrection) {
+    blankCorrection.checked =
+      Boolean(appSettings.useBlankCorrection);
+  }
+
+  updateCalculationMethodUI();
+}
+
+// ==========================================================
+// CALCULATION METHOD UI
+// ==========================================================
+
+function updateCalculationMethodUI() {
+  hideElement(getElement("standardMethodSection"));
+  hideElement(getElement("factorMethodSection"));
+  hideElement(getElement("kineticMethodSection"));
+
+  if (calculationMethod === "standard") {
+    showElement(getElement("standardMethodSection"));
+  }
+
+  if (calculationMethod === "factor") {
+    showElement(getElement("factorMethodSection"));
+  }
+
+  if (calculationMethod === "kinetic") {
+    showElement(getElement("kineticMethodSection"));
+  }
+
+  setValue("calculationMethod", calculationMethod);
+}
+
+// ==========================================================
+// CALCULATIONS
+// ==========================================================
+
+function calculateCurrentTest() {
+  if (!selectedTest) {
+    showNotification(
+      "Please select a test first.",
+      "error"
+    );
+    return;
+  }
+
+  try {
+    const useBlankCorrection =
+      Boolean(getElement("useBlankCorrection")?.checked);
+
+    const blank =
+      getElement("blankValue")?.value || 0;
+
+    let inputs = {};
+
+    if (calculationMethod === "standard") {
+      inputs = {
+        sampleAbsorbance:
+          getElement("sampleAbsorbance")?.value,
+
+        standardAbsorbance:
+          getElement("standardAbsorbance")?.value,
+
+        standardConcentration:
+          getElement("standardConcentration")?.value,
+
+        sampleBlank: blank,
+
+        standardBlank:
+          getElement("standardBlank")?.value || 0,
+
+        useBlankCorrection
+      };
+    }
+
+    if (calculationMethod === "factor") {
+      inputs = {
+        absorbance:
+          getElement("sampleAbsorbance")?.value,
+
+        factor:
+          getElement("factorValue")?.value,
+
+        blank,
+
+        useBlankCorrection
+      };
+    }
+
+    if (calculationMethod === "kinetic") {
+      inputs = {
+        absorbance1:
+          getElement("absorbance1")?.value,
+
+        absorbance2:
+          getElement("absorbance2")?.value,
+
+        timeMinutes:
+          getElement("timeMinutes")?.value,
+
+        factor:
+          getElement("kineticFactor")?.value ||
+          getElement("factorValue")?.value,
+
+        blank,
+
+        useBlankCorrection,
+
+        direction:
+          getElement("kineticDirection")?.value ||
+          "increase"
+      };
+    }
+
+    const result = getCompleteResult({
+      method: calculationMethod,
+      inputs,
+      referenceRange:
+        selectedTest.referenceRange ||
+        selectedTest.reference ||
+        "",
+      decimals: appSettings.decimals
+    });
+
+    lastCalculation = result;
+
+    displayCalculationResult(result);
+    saveCalculationToHistory(result, inputs);
+
+    showNotification(
+      "Calculation completed.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    showNotification(
+      error.message || "Calculation failed.",
+      "error"
+    );
+  }
+}
+
+// ==========================================================
+// DISPLAY RESULT
+// ==========================================================
+
+function displayCalculationResult(result) {
+  setText(
+    "resultValue",
+    result.formattedResult ??
+    formatResult(result.result, appSettings.decimals)
+  );
+
+  setText("resultUnit", selectedTest?.unit || "");
+
+  setText(
+    "resultReference",
+    result.referenceRange || "N/A"
+  );
+
+  setText(
+    "resultFormula",
+    result.formula || ""
+  );
+
+  const statusElement = getElement("resultStatus");
+
+  if (statusElement) {
+    statusElement.textContent =
+      result.evaluation?.label ||
+      result.evaluation?.status ||
+      "Calculated";
+
+    statusElement.className =
+      `result-status ${
+        result.evaluation?.status || "normal"
+      }`;
+  }
+
+  const panel = getElement("resultPanel");
+
+  if (panel) {
+    panel.classList.add("show");
+    showElement(panel);
+  }
+}
+
+function resetCalculationResult() {
+  setText("resultValue", "--");
+  setText("resultUnit", "");
+  setText("resultReference", "");
+  setText("resultFormula", "");
+
+  const status = getElement("resultStatus");
+
+  if (status) {
+    status.textContent = "";
+    status.className = "result-status";
+  }
+
+  hideElement(getElement("resultPanel"));
+}
+
+// ==========================================================
+// SAVE TEST SETTINGS
+// ==========================================================
+
+function saveCurrentTestSettings() {
+  if (!selectedTest) {
+    showNotification(
+      "Select a test first.",
+      "error"
+    );
+    return;
+  }
+
+  const settings = {
+    standard:
+      getElement("standardConcentration")?.value || "",
+
+    standardAbsorbance:
+      getElement("standardAbsorbance")?.value || "",
+
+    factor:
+      getElement("factorValue")?.value || "",
+
+    method: calculationMethod
+  };
+
+  saveTestStandard(
+    selectedTest.id,
+    settings
+  );
+
+  renderStandardsTable();
+
+  updateDashboard();
+
+  showNotification(
+    "Test settings saved.",
+    "success"
+  );
+}
+
+// ==========================================================
+// HISTORY
+// ==========================================================
+
+function saveCalculationToHistory(result, inputs) {
+  if (!selectedTest) return;
+
+  const record = {
+    id:
+      globalThis.crypto?.randomUUID?.() ||
+      String(Date.now()),
+
+    testId: selectedTest.id,
+    testName: selectedTest.name,
+    category: selectedTest.category,
+
+    result: result.result,
+    formattedResult: result.formattedResult,
+    unit: selectedTest.unit,
+
+    referenceRange:
+      selectedTest.referenceRange ||
+      selectedTest.reference ||
+      "",
+
+    status:
+      result.evaluation?.status ||
+      "calculated",
+
+    method: calculationMethod,
+    formula: result.formula,
+    inputs,
+
+    date: new Date().toISOString()
+  };
+
+  calculationHistory.unshift(record);
+
+  if (calculationHistory.length > 500) {
+    calculationHistory =
+      calculationHistory.slice(0, 500);
+  }
+
+  saveStorage(
+    STORAGE_KEYS.history,
+    calculationHistory
+  );
+
+  renderHistory();
+  updateDashboard();
+}
+
+function renderHistory(searchQuery = "") {
+  const container = getElement("historyList");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  let records = calculationHistory;
+
+  if (searchQuery.trim()) {
+    const query = searchQuery.toLowerCase();
+
+    records = records.filter((record) => {
+      return (
+        record.testName?.toLowerCase().includes(query) ||
+        record.category?.toLowerCase().includes(query) ||
+        record.status?.toLowerCase().includes(query)
+      );
+    });
+  }
+
+  if (!records.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p>No calculation history found.</p>
+      </div>
+    `;
+    return;
+  }
+
+  records.forEach((record) => {
+    const item = document.createElement("div");
+
+    item.className = "history-item";
+
+    item.innerHTML = `
+      <div class="history-info">
+        <strong>${escapeHTML(record.testName)}</strong>
+        <small>${escapeHTML(formatDate(record.date))}</small>
+      </div>
+
+      <div class="history-result">
+        <strong>${escapeHTML(record.formattedResult ?? record.result)}</strong>
+        <span>${escapeHTML(record.unit || "")}</span>
+      </div>
+
+      <span class="history-status ${escapeHTML(record.status || "")}">
+        ${escapeHTML(String(record.status || "").toUpperCase())}
+      </span>
+    `;
+
+    container.appendChild(item);
+  });
+}
+
+function clearHistory() {
+  if (!confirm("Clear all calculation history?")) {
+    return;
+  }
+
+  calculationHistory = [];
+
+  saveStorage(
+    STORAGE_KEYS.history,
+    calculationHistory
+  );
+
+  renderHistory();
+  updateDashboard();
+
+  showNotification(
+    "History cleared.",
+    "success"
+  );
+}
+
+// ==========================================================
+// STANDARDS TABLE
+// ==========================================================
+
+function renderStandardsTable(searchQuery = "") {
+  const tableBody = getElement("standardsTableBody");
+
+  if (!tableBody) return;
+
+  tableBody.innerHTML = "";
+
+  let list = tests;
+
+  if (searchQuery.trim()) {
+    const query = searchQuery.toLowerCase();
+
+    list = tests.filter((test) => {
+      return (
+        test.name.toLowerCase().includes(query) ||
+        test.category?.toLowerCase().includes(query)
+      );
+    });
+  }
+
+  list.forEach((test) => {
+    const settings = getTestCalculationSettings(test);
+    const saved = getSavedStandard(test.id);
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${escapeHTML(test.name)}</td>
+      <td>${escapeHTML(test.category || "")}</td>
+      <td>${escapeHTML(settings.method)}</td>
+      <td>${escapeHTML(settings.standard || "-")}</td>
+      <td>${escapeHTML(settings.standardAbsorbance || "-")}</td>
+      <td>${escapeHTML(settings.factor || "-")}</td>
+      <td>
+        <span class="status-badge ${
+          saved.updatedAt ? "configured" : "not-configured"
+        }">
+          ${saved.updatedAt ? "Configured" : "Default"}
+        </span>
+      </td>
+      <td>
+        <button
+          type="button"
+          class="small-button"
+          data-edit-test="${escapeHTML(test.id)}"
+        >
+          Edit
+        </button>
+      </td>
+    `;
+
+    tableBody.appendChild(row);
+  });
+
+  $$("[data-edit-test]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectTest(button.dataset.editTest);
+      navigateToPage("calculator");
+    });
+  });
+}
+
+// ==========================================================
+// DASHBOARD
+// ==========================================================
+
+function updateDashboard() {
+  setText("totalTestsCount", tests.length);
+  setText(
+    "totalCalculationsCount",
+    calculationHistory.length
+  );
+
+  setText(
+    "configuredTestsCount",
+    Object.keys(savedStandards).filter((id) => {
+      return savedStandards[id]?.updatedAt;
+    }).length
+  );
+
+  setText(
+    "recentActivityCount",
+    calculationHistory.length
+  );
+
+  renderDashboardRecentHistory();
+}
+
+function renderDashboardRecentHistory() {
+  const container = getElement("dashboardRecentHistory");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const recent = calculationHistory.slice(0, 5);
+
+  if (!recent.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p>No recent activity.</p>
+      </div>
+    `;
+    return;
+  }
+
+  recent.forEach((record) => {
+    const item = document.createElement("div");
+
+    item.className = "history-item";
+
+    item.innerHTML = `
+      <div class="history-info">
+        <strong>${escapeHTML(record.testName)}</strong>
+        <small>${escapeHTML(formatDate(record.date))}</small>
+      </div>
+
+      <div class="history-result">
+        <strong>${escapeHTML(record.formattedResult ?? record.result)}</strong>
+        <span>${escapeHTML(record.unit || "")}</span>
+      </div>
+    `;
+
+    container.appendChild(item);
+  });
+}
+
+// ==========================================================
+// DILUTION CALCULATOR
+// ==========================================================
+
+function runDilutionCalculation() {
+  try {
+    const result = calculateDilutedResult({
+      measuredResult:
+        getElement("dilutionMeasuredResult")?.value,
+
+      dilutionFactor:
+        getElement("dilutionFactor")?.value || 1
+    });
+
+    setText(
+      "dilutionResult",
+      formatResult(
+        result.result,
+        appSettings.decimals
+      )
+    );
+
+    showElement(
+      getElement("dilutionResultPanel")
+    );
+
+  } catch (error) {
+    showNotification(
+      error.message,
+      "error"
+    );
+  }
+}
+
+// ==========================================================
+// UNIT CONVERTER
+// ==========================================================
+
+const UNIT_CONVERSIONS = {
+  glucose: {
+    "mg/dL_to_mmol/L": 0.0555,
+    "mmol/L_to_mg/dL": 18.018
+  },
+
+  cholesterol: {
+    "mg/dL_to_mmol/L": 0.02586,
+    "mmol/L_to_mg/dL": 38.67
+  },
+
+  triglycerides: {
+    "mg/dL_to_mmol/L": 0.01129,
+    "mmol/L_to_mg/dL": 88.57
+  },
+
+  urea: {
+    "mg/dL_to_mmol/L": 0.1665,
+    "mmol/L_to_mg/dL": 6.006
+  },
+
+  creatinine: {
+    "mg/dL_to_umol/L": 88.4,
+    "umol/L_to_mg/dL": 0.01131
+  },
+
+  uricacid: {
+    "mg/dL_to_umol/L": 59.48,
+    "umol/L_to_mg/dL": 0.01681
+  }
+};
+
+function getConversionKey(test) {
+  const name = (
+    test?.name ||
+    test?.id ||
+    ""
+  ).toLowerCase().replaceAll(/[^a-z]/g, "");
+
+  if (name.includes("glucose")) return "glucose";
+  if (name.includes("cholesterol")) return "cholesterol";
+  if (name.includes("triglyceride")) return "triglycerides";
+  if (name.includes("urea")) return "urea";
+  if (name.includes("creatinine")) return "creatinine";
+  if (name.includes("uric")) return "uricacid";
+
+  return null;
+}
+
+function runUnitConversion() {
+  try {
+    const testId = getElement("conversionTest")?.value;
+    const test = getTestById(testId);
+
+    const value = Number(
+      getElement("conversionValue")?.value
+    );
+
+    const conversionType =
+      getElement("conversionType")?.value;
+
+    if (!test) {
+      throw new Error("Select a test.");
+    }
+
+    if (!Number.isFinite(value)) {
+      throw new Error("Enter a valid value.");
+    }
+
+    const conversionKey = getConversionKey(test);
+
+    const conversion =
+      UNIT_CONVERSIONS[conversionKey]?.[conversionType];
+
+    if (!conversion) {
+      throw new Error(
+        "Conversion is not available for this test."
+      );
+    }
+
+    const converted = value * conversion;
+
+    setText(
+      "conversionResult",
+      `${formatResult(converted, appSettings.decimals)}`
+    );
+
+    showElement(getElement("conversionResultPanel"));
+
+  } catch (error) {
+    showNotification(error.message, "error");
+  }
+}
+
+// ==========================================================
+// KIT INFORMATION
+// ==========================================================
+
+function loadKitNotes() {
+  const notes = loadStorage(
+    STORAGE_KEYS.kitNotes,
+    ""
+  );
+
+  setValue("kitNotes", notes);
+}
+
+function saveKitNotes() {
+  const notes =
+    getElement("kitNotes")?.value || "";
+
+  saveStorage(
+    STORAGE_KEYS.kitNotes,
+    notes
+  );
+
+  showNotification(
+    "Kit information saved.",
+    "success"
+  );
+}
+
+// ==========================================================
+// SETTINGS
+// ==========================================================
+
+function saveAppSettings() {
+  const decimals = Number(
+    getElement("decimalPlaces")?.value ?? 2
+  );
+
+  const blankCorrection =
+    Boolean(
+      getElement("settingsBlankCorrection")?.checked
+    );
+
+  appSettings = {
+    ...appSettings,
+    decimals: Math.max(0, Math.min(6, decimals)),
+    useBlankCorrection: blankCorrection
+  };
+
+  saveStorage(
+    STORAGE_KEYS.settings,
+    appSettings
+  );
+
+  showNotification(
+    "Settings saved.",
+    "success"
+  );
+}
+
+function loadAppSettingsUI() {
+  setValue(
+    "decimalPlaces",
+    appSettings.decimals
+  );
+
+  const blank = getElement("settingsBlankCorrection");
+
+  if (blank) {
+    blank.checked =
+      Boolean(appSettings.useBlankCorrection);
+  }
+
+  const calculationBlank =
+    getElement("useBlankCorrection");
+
+  if (calculationBlank) {
+    calculationBlank.checked =
+      Boolean(appSettings.useBlankCorrection);
+  }
+}
+
+// ==========================================================
+// BACKUP & RESTORE
+// ==========================================================
+
+function exportBackup() {
+  const backup = {
+    application: "BioChem Lab Calculator",
+    version: "1.0.0",
+    exportedAt: new Date().toISOString(),
+
+    standards: savedStandards,
+    history: calculationHistory,
+    settings: appSettings,
+
+    kitNotes: loadStorage(
+      STORAGE_KEYS.kitNotes,
+      ""
+    )
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    {
+      type: "application/json"
+    }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `BioChem-Lab-Backup-${new Date()
+    .toISOString()
+    .slice(0, 10)}.json`;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+
+  showNotification(
+    "Backup exported.",
+    "success"
+  );
+}
+
+function restoreBackup(file) {
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const backup = JSON.parse(reader.result);
+
+      if (!backup || typeof backup !== "object") {
+        throw new Error("Invalid backup file.");
+      }
+
+      if (!confirm("Restore backup? Current data may be replaced.")) {
+        return;
+      }
+
+      savedStandards =
+        backup.standards || {};
+
+      calculationHistory =
+        backup.history || [];
+
+      appSettings =
+        backup.settings || appSettings;
+
+      saveStorage(
+        STORAGE_KEYS.standards,
+        savedStandards
+      );
+
+      saveStorage(
+        STORAGE_KEYS.history,
+        calculationHistory
+      );
+
+      saveStorage(
+        STORAGE_KEYS.settings,
+        appSettings
+      );
+
+      saveStorage(
+        STORAGE_KEYS.kitNotes,
+        backup.kitNotes || ""
+      );
+
+      renderHistory();
+      renderStandardsTable();
+      updateDashboard();
+      loadAppSettingsUI();
+      loadKitNotes();
+
+      showNotification(
+        "Backup restored successfully.",
+        "success"
+      );
+
+    } catch (error) {
+      showNotification(
+        error.message || "Backup restore failed.",
+        "error"
+      );
+    }
+  };
+
+  reader.onerror = () => {
+    showNotification(
+      "Unable to read backup file.",
+      "error"
+    );
+  };
+
+  reader.readAsText(file);
+}
+
+// ==========================================================
+// NOTIFICATIONS
+// ==========================================================
+
+function showNotification(message, type = "info") {
+  let container =
+    getElement("notificationContainer");
+
+  if (!container) {
+    container = document.createElement("div");
+
+    container.id = "notificationContainer";
+
+    container.style.position = "fixed";
+    container.style.top = "20px";
+    container.style.right = "20px";
+    container.style.zIndex = "99999";
+
+    document.body.appendChild(container);
+  }
+
+  const notification =
+    document.createElement("div");
+
+  notification.className =
+    `notification ${type}`;
+
+  notification.textContent = message;
+
+  container.appendChild(notification);
+
+  setTimeout(() => {
+    notification.remove();
+  }, 3500);
+}
+
+// ==========================================================
+// UTILITIES
+// ==========================================================
+
+function formatDate(date) {
+  try {
+    return new Date(date).toLocaleString("en-US");
+  } catch {
+    return String(date);
+  }
+}
+
+// ==========================================================
+// EVENT LISTENERS
+// ==========================================================
+
+function setupEventListeners() {
+  // Search tests
+  getElement("testSearch")?.addEventListener(
+    "input",
+    (event) => {
+      performTestSearch(event.target.value);
+    }
+  );
+
+  // Test database search
+  getElement("databaseSearch")?.addEventListener(
+    "input",
+    (event) => {
+      renderDatabaseTests(event.target.value);
+    }
+  );
+
+  // Calculation method
+  getElement("calculationMethod")?.addEventListener(
+    "change",
+    (event) => {
+      calculationMethod = event.target.value;
+      updateCalculationMethodUI();
+    }
+  );
+
+  // Calculate
+  getElement("calculateButton")?.addEventListener(
+    "click",
+    calculateCurrentTest
+  );
+
+  // Save test settings
+  getElement("saveTestSettings")?.addEventListener(
+    "click",
+    saveCurrentTestSettings
+  );
+
+  // History clear
+  getElement("clearHistory")?.addEventListener(
+    "click",
+    clearHistory
+  );
+
+  // History search
+  getElement("historySearch")?.addEventListener(
+    "input",
+    (event) => {
+      renderHistory(event.target.value);
+    }
+  );
+
+  // Standards search
+  getElement("standardsSearch")?.addEventListener(
+    "input",
+    (event) => {
+      renderStandardsTable(event.target.value);
+    }
+  );
+
+  // Dilution
+  getElement("calculateDilutionButton")?.addEventListener(
+    "click",
+    runDilutionCalculation
+  );
+
+  // Unit conversion
+  getElement("convertUnitsButton")?.addEventListener(
+    "click",
+    runUnitConversion
+  );
+
+  // Settings
+  getElement("saveAppSettings")?.addEventListener(
+    "click",
+    saveAppSettings
+  );
+
+  // Blank correction
+  getElement("useBlankCorrection")?.addEventListener(
+    "change",
+    (event) => {
+      appSettings.useBlankCorrection =
+        event.target.checked;
+
+      saveStorage(
+        STORAGE_KEYS.settings,
+        appSettings
+      );
+    }
+  );
+
+  // Kit notes
+  getElement("saveKitNotes")?.addEventListener(
+    "click",
+    saveKitNotes
+  );
+
+  // Export backup
+  getElement("exportBackup")?.addEventListener(
+    "click",
+    exportBackup
+  );
+
+  // Import backup
+  getElement("importBackup")?.addEventListener(
+    "click",
+    () => {
+      getElement("backupFileInput")?.click();
+    }
+  );
+
+  getElement("backupFileInput")?.addEventListener(
+    "change",
+    (event) => {
+      restoreBackup(event.target.files?.[0]);
+      event.target.value = "";
+    }
+  );
+
+  // Alternative backup input IDs
+  getElement("restoreFileInput")?.addEventListener(
+    "change",
+    (event) => {
+      restoreBackup(event.target.files?.[0]);
+      event.target.value = "";
+    }
+  );
+}
+
+// ==========================================================
+// DATABASE PAGE
+// ==========================================================
+
+function renderDatabaseTests(searchQuery = "") {
+  const container = getElement("databaseTestList");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  let list = tests;
+
+  if (searchQuery.trim()) {
+    const query = searchQuery.toLowerCase();
+
+    list = tests.filter((test) => {
+      return (
+        test.name.toLowerCase().includes(query) ||
+        test.category?.toLowerCase().includes(query) ||
+        test.id?.toLowerCase().includes(query)
+      );
+    });
+  }
+
+  if (!list.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p>No tests found.</p>
+      </div>
+    `;
+    return;
+  }
+
+  list.forEach((test) => {
+    const item = document.createElement("div");
+
+    item.className = "database-test-item";
+
+    item.innerHTML = `
+      <div>
+        <strong>${escapeHTML(test.name)}</strong>
+        <small>${escapeHTML(test.category || "")}</small>
+      </div>
+
+      <div>
+        <span>${escapeHTML(test.unit || "")}</span>
+        <small>${escapeHTML(test.referenceRange || test.reference || "")}</small>
+      </div>
+
+      <button type="button" data-select-test="${escapeHTML(test.id)}">
+        Select
+      </button>
+    `;
+
+    container.appendChild(item);
+  });
+
+  $$("[data-select-test]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectTest(button.dataset.selectTest);
+      navigateToPage("calculator");
+    });
+  });
+}
+
+// ==========================================================
+// INITIALIZATION
+// ==========================================================
+
+function initializeApp() {
+  console.log("BioChem Lab Calculator initializing...");
+
+  try {
+    // Navigation
+    setupNavigation();
+
+    // Categories
+    renderCategories();
+
+    // Tests
+    performTestSearch();
+    renderDatabaseTests();
+
+    // Data views
+    renderHistory();
+    renderStandardsTable();
+    updateDashboard();
+
+    // Settings
+    loadAppSettingsUI();
+    loadKitNotes();
+
+    // Event listeners
+    setupEventListeners();
+
+    // Initial page
+    navigateToPage("dashboard");
+
+    console.log(
+      "BioChem Lab Calculator initialized successfully."
+    );
+
+  } catch (error) {
+    console.error(
+      "Application initialization error:",
+      error
+    );
+
+    const app = getElement("app");
+
+    if (app) {
+      app.innerHTML = `
+        <div style="
+          padding:30px;
+          color:#b91c1c;
+          font-family:Arial,sans-serif;
+        ">
+          <h2>Application Error</h2>
+          <p>The application could not initialize.</p>
+          <pre style="white-space:pre-wrap;">${escapeHTML(error.message)}</pre>
+          <button onclick="location.reload()">Reload Application</button>
+        </div>
+      `;
+    }
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeApp,
+    { once: true }
+  );
+} else {
+  initializeApp();
+}
